@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Meury Cakes — Confeitaria Artesanal</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --rosa:#e91e8c;--rosa2:#f472b6;--rosa3:#fce7f3;--rosa4:#fff0f7;
+  --marrom:#5c2d0e;--marrom2:#8b4513;
+  --creme:#fff9f5;--branco:#ffffff;--cinza:#6b7280;--cinza2:#9ca3af;
+  --verde:#22c55e;--verde2:#16a34a;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:var(--creme);font-family:'Nunito',sans-serif;color:var(--marrom);overflow-x:hidden;}
+button{font-family:'Nunito',sans-serif;}
+img{display:block;}
+
+/* HEADER */
+header{background:var(--branco);box-shadow:0 2px 20px rgba(233,30,140,0.1);position:sticky;top:0;z-index:500;}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:10px;}
+.logo-area{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-circulo{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--rosa),var(--rosa2));display:flex;align-items:center;justify-content:center;font-size:22px;color:white;flex-shrink:0;box-shadow:0 4px 16px rgba(233,30,140,.3);}
+.logo-texto h1{font-family:'Dancing Script',cursive;font-size:26px;color:var(--marrom);line-height:1;}
+.logo-texto p{font-size:10px;color:var(--rosa);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.btn-insta{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;border:none;border-radius:50px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;}
+.cart-trigger{position:relative;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:white;border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(233,30,140,.35);}
+.cart-badge{position:absolute;top:-4px;right:-4px;width:20px;height:20px;background:#ef4444;color:white;border-radius:50%;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;border:2px solid white;}
+
+.busca-bar{padding:0 16px 12px;position:relative;}
+.busca-bar i{position:absolute;left:28px;top:50%;transform:translateY(-55%);color:var(--rosa2);font-size:14px;}
+#pesquisa{width:100%;padding:11px 16px 11px 40px;border:2px solid #f3d0e7;border-radius:50px;font-family:'Nunito',sans-serif;font-size:14px;background:var(--rosa4);outline:none;transition:border-color .3s;color:var(--marrom);}
+#pesquisa:focus{border-color:var(--rosa);}
+
+/* BANNER */
+.banner{position:relative;overflow:hidden;height:200px;}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
+.banner-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(92,45,14,.78) 0%,rgba(92,45,14,.2) 70%,transparent 100%);display:flex;align-items:center;padding:0 24px;}
+.banner-texto h2{font-family:'Dancing Script',cursive;font-size:34px;color:white;line-height:1.1;}
+.banner-texto p{color:rgba(255,255,255,.85);font-size:13px;margin-top:6px;}
+.banner-horario{display:inline-flex;align-items:center;gap:6px;background:rgba(233,30,140,.85);color:white;border-radius:50px;padding:5px 12px;font-size:11px;font-weight:700;margin-top:8px;}
+
+/* CARRINHO LATERAL */
+.carrinho-lateral{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:360px;background:var(--branco);border-left:2px solid var(--rosa3);z-index:1000;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(233,30,140,.1);}
+.carrinho-lateral.aberto{transform:translateX(0);}
+.cart-hdr{padding:16px;border-bottom:2px solid var(--rosa3);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:white;}
+.cart-hdr h3{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.cart-fechar{background:rgba(255,255,255,.25);border:none;color:white;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.cart-itens{flex:1;overflow-y:auto;padding:12px;-webkit-overflow-scrolling:touch;}
+.cart-vazio{text-align:center;padding:50px 20px;color:var(--cinza);}
+.cart-vazio i{font-size:48px;color:var(--rosa3);margin-bottom:12px;display:block;}
+.cart-vazio p{font-size:14px;line-height:1.6;}
+.item-carrinho{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--rosa4);margin-bottom:8px;}
+.item-carrinho-img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#f3d0e7;}
+.item-info{flex:1;min-width:0;}
+.item-nome{font-size:13px;font-weight:700;color:var(--marrom);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.item-preco{font-size:13px;color:var(--rosa);font-weight:700;}
+.item-qtd{display:flex;align-items:center;gap:8px;margin-top:4px;}
+.qtd-btn{width:26px;height:26px;border:none;border-radius:50%;background:var(--rosa);color:white;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.qtd-num{font-size:14px;font-weight:700;min-width:18px;text-align:center;}
+.item-del{background:none;border:none;color:#f87171;cursor:pointer;font-size:16px;padding:4px;flex-shrink:0;}
+.cart-rodape{padding:14px 16px;border-top:2px solid var(--rosa3);background:var(--rosa4);flex-shrink:0;}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.cart-total-label{font-size:12px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:1px;}
+.cart-total-val{font-size:24px;font-weight:800;color:var(--rosa);}
+.btn-finalizar{width:100%;padding:14px;border:none;border-radius:50px;background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:white;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(233,30,140,.3);}
+
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;display:none;}
+.cart-overlay.aberto{display:block;}
+
+/* SEÇÕES */
+.secao{padding:32px 16px;}
+.secao-titulo{text-align:center;margin-bottom:24px;}
+.secao-titulo h2{font-family:'Dancing Script',cursive;font-size:36px;color:var(--marrom);display:inline-flex;align-items:center;gap:10px;}
+.secao-titulo h2 i{font-size:28px;color:var(--rosa);}
+.secao-linha{width:50px;height:3px;background:linear-gradient(to right,var(--rosa),var(--rosa2));border-radius:2px;margin:8px auto 0;}
+
+/* GRID PRODUTOS */
+.produtos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:900px;margin:0 auto;}
+.produto-card{background:var(--branco);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 16px rgba(233,30,140,.08);display:flex;flex-direction:column;}
+.produto-img-wrap{position:relative;overflow:hidden;height:160px;cursor:pointer;}
+.produto-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.produto-badge{position:absolute;top:8px;left:8px;background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:white;font-size:9px;font-weight:700;letter-spacing:1px;padding:3px 8px;border-radius:50px;text-transform:uppercase;}
+.produto-body{padding:12px;flex:1;display:flex;flex-direction:column;}
+.produto-nome{font-size:14px;font-weight:700;color:var(--marrom);margin-bottom:3px;}
+.produto-desc{font-size:11px;color:var(--cinza);line-height:1.5;flex:1;margin-bottom:10px;}
+.produto-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.produto-preco{font-size:16px;font-weight:800;color:var(--rosa);white-space:nowrap;}
+.btn-comprar{display:flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:white;border:none;border-radius:50px;padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.btn-comprar.adicionado{background:linear-gradient(135deg,var(--verde),var(--verde2));}
+.produto-card.adm-novo{border:2px dashed var(--rosa2);}
+.btn-del-prod{background:none;border:none;color:#f87171;cursor:pointer;font-size:14px;padding:4px;position:absolute;top:8px;right:8px;background:rgba(255,255,255,.85);border-radius:50%;width:28px;height:28px;display:none;align-items:center;justify-content:center;}
+.adm-mode .btn-del-prod{display:flex;}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:3000;display:none;align-items:center;justify-content:center;padding:16px;}
+.lightbox.aberta{display:flex;}
+.lightbox img{max-width:calc(100vw - 32px);max-height:calc(100vh - 80px);border-radius:16px;object-fit:contain;}
+.lightbox-fechar{position:fixed;top:16px;right:16px;background:rgba(255,255,255,.2);border:none;color:white;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:3001;}
+.lightbox-nome{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);color:white;padding:8px 20px;border-radius:50px;font-size:13px;font-weight:700;white-space:nowrap;}
+
+/* BTN ENCOMENDA */
+.btn-encomenda-fixo{position:fixed;bottom:20px;right:16px;z-index:900;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--marrom),var(--marrom2));color:white;border:none;border-radius:50px;padding:12px 18px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(92,45,14,.4);}
+
+/* MODAIS */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;display:none;align-items:flex-end;justify-content:center;}
+.modal-ov.aberto{display:flex;}
+.modal-box{background:var(--branco);border-radius:24px 24px 0 0;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;box-shadow:0 -8px 40px rgba(0,0,0,.2);-webkit-overflow-scrolling:touch;}
+.modal-hdr{padding:16px 20px;border-bottom:2px solid var(--rosa3);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:white;border-radius:24px 24px 0 0;position:sticky;top:0;z-index:1;}
+.modal-hdr h3{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.modal-fechar{background:rgba(255,255,255,.25);border:none;color:white;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.modal-corpo{padding:20px;}
+.campo{margin-bottom:14px;}
+.campo label{display:block;font-size:11px;font-weight:700;color:var(--marrom);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+.campo input,.campo select,.campo textarea{width:100%;padding:12px 14px;border:2px solid #f3d0e7;border-radius:12px;font-family:'Nunito',sans-serif;font-size:14px;background:var(--rosa4);outline:none;transition:border-color .3s;color:var(--marrom);}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--rosa);}
+.campo textarea{resize:vertical;min-height:80px;}
+.campo-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+.resumo-pedido{background:var(--rosa4);border-radius:12px;padding:14px;margin-bottom:16px;}
+.resumo-titulo{font-size:11px;font-weight:700;color:var(--rosa);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.resumo-item{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid #f3d0e7;color:var(--marrom);}
+.resumo-total{display:flex;justify-content:space-between;padding-top:8px;font-weight:700;}
+.resumo-total .label{color:var(--cinza);font-size:12px;}
+.resumo-total .val{font-size:20px;color:var(--rosa);}
+
+.pix-box{background:var(--rosa4);border:2px dashed var(--rosa2);border-radius:16px;padding:18px;text-align:center;margin-bottom:16px;}
+.pix-titulo{font-size:11px;font-weight:700;color:var(--rosa);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.pix-codigo{font-family:monospace;font-size:12px;color:var(--marrom);background:white;border-radius:8px;padding:10px;word-break:break-all;line-height:1.5;border:1px solid #f3d0e7;margin-bottom:10px;}
+.btn-copiar-pix{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--marrom),var(--marrom2));color:white;border:none;border-radius:50px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;}
+.pix-copiado{font-size:12px;color:var(--verde);font-weight:700;margin-top:6px;display:none;}
+
+.retirada-info{background:var(--rosa4);border:2px solid var(--rosa3);border-radius:12px;padding:14px;margin-bottom:14px;font-size:13px;line-height:1.9;color:var(--marrom);}
+.retirada-info strong{color:var(--rosa);}
+
+.passo{display:none;}
+.passo.ativo{display:block;}
+.passos-indicador{display:flex;gap:6px;margin-bottom:20px;justify-content:center;}
+.passo-dot{width:8px;height:8px;border-radius:50%;background:#f3d0e7;}
+.passo-dot.ativo{background:var(--rosa);width:24px;border-radius:4px;}
+
+.btn-modal-principal{width:100%;padding:14px;border:none;border-radius:50px;background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:white;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(233,30,140,.25);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;}
+.btn-modal-principal.verde{background:linear-gradient(135deg,var(--verde),var(--verde2));}
+.btn-modal-voltar{width:100%;padding:10px;border:2px solid #f3d0e7;border-radius:50px;background:transparent;color:var(--cinza);font-size:13px;font-weight:600;cursor:pointer;margin-top:8px;}
+
+.aviso-prazo{background:#fff3cd;border:2px solid #ffc107;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:12px;color:#856404;display:flex;gap:8px;align-items:flex-start;line-height:1.5;}
+.aviso-prazo i{color:#ffc107;font-size:16px;flex-shrink:0;margin-top:1px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(60px);z-index:4000;background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:white;padding:12px 24px;border-radius:50px;font-size:13px;font-weight:700;opacity:0;transition:all .4s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 20px rgba(233,30,140,.4);}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* FOOTER */
+footer{background:var(--marrom);color:rgba(255,255,255,.8);padding:32px 16px;text-align:center;margin-top:20px;padding-bottom:80px;}
+.logo-footer{font-family:'Dancing Script',cursive;font-size:34px;color:var(--rosa2);margin-bottom:8px;}
+footer p{font-size:12px;opacity:.65;line-height:1.8;}
+.footer-insta{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;border-radius:50px;padding:8px 18px;font-size:13px;font-weight:700;text-decoration:none;margin:10px auto 0;width:fit-content;}
+
+/* PAINEL ADM */
+.btn-adm{position:fixed;top:16px;left:16px;z-index:600;background:rgba(92,45,14,.12);border:2px solid rgba(92,45,14,.2);color:var(--marrom);border-radius:50px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;}
+.modal-ov.adm-ov{align-items:flex-start;}
+.modal-box.adm-box{border-radius:0 0 24px 24px;max-height:96vh;}
+.adm-tabs{display:flex;border-bottom:2px solid var(--rosa3);overflow-x:auto;scrollbar-width:none;}
+.adm-tabs::-webkit-scrollbar{display:none;}
+.adm-tab{padding:12px 16px;border:none;background:transparent;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--cinza);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;}
+.adm-tab.ativa{color:var(--rosa);border-bottom-color:var(--rosa);}
+.adm-pane{display:none;padding:16px 0;}
+.adm-pane.ativa{display:block;}
+.adm-card{background:var(--rosa4);border-radius:12px;padding:14px;margin-bottom:10px;}
+.adm-card-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.adm-card-header img{width:50px;height:50px;border-radius:8px;object-fit:cover;background:#f3d0e7;}
+.adm-card-info{flex:1;}
+.adm-card-nome{font-size:14px;font-weight:700;color:var(--marrom);}
+.adm-card-preco-atual{font-size:13px;color:var(--rosa);font-weight:700;}
+.adm-preco-input{display:flex;gap:8px;align-items:center;}
+.adm-preco-input input{flex:1;padding:10px 12px;border:2px solid #f3d0e7;border-radius:10px;font-family:'Nunito',sans-serif;font-size:14px;background:white;outline:none;color:var(--marrom);}
+.adm-preco-input input:focus{border-color:var(--rosa);}
+.btn-adm-salvar{background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:white;border:none;border-radius:50px;padding:10px 16px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.btn-adm-del{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#ef4444;border-radius:50px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;margin-top:6px;}
+
+.pedido-adm{background:var(--rosa4);border-radius:12px;padding:14px;margin-bottom:10px;border-left:4px solid var(--rosa);}
+.pedido-adm-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;}
+.pedido-adm-id{font-size:11px;font-weight:700;color:var(--rosa);}
+.pedido-adm-hora{font-size:11px;color:var(--cinza);}
+.pedido-adm-itens{font-size:13px;color:var(--marrom);line-height:1.7;}
+.pedido-adm-total{font-size:14px;font-weight:800;color:var(--rosa);margin-top:6px;}
+
+.config-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f3d0e7;}
+.config-label{font-size:13px;font-weight:700;color:var(--marrom);}
+.config-sub{font-size:11px;color:var(--cinza);margin-top:2px;}
+.toggle{position:relative;width:44px;height:24px;flex-shrink:0;}
+.toggle input{opacity:0;width:0;height:0;}
+.toggle-slider{position:absolute;cursor:pointer;inset:0;background:#f3d0e7;border-radius:50px;transition:.3s;}
+.toggle-slider:before{position:absolute;content:'';height:18px;width:18px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.3s;box-shadow:0 1px 4px rgba(0,0,0,.2);}
+.toggle input:checked + .toggle-slider{background:var(--rosa);}
+.toggle input:checked + .toggle-slider:before{transform:translateX(20px);}
+
+/* Adicionar produto */
+.add-prod-form{background:var(--rosa4);border-radius:16px;padding:16px;margin-bottom:16px;}
+.add-prod-form h4{font-size:14px;font-weight:700;color:var(--marrom);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.img-preview{width:100%;height:120px;border-radius:12px;object-fit:cover;margin-bottom:10px;background:#f3d0e7;display:none;}
+.img-preview.visivel{display:block;}
+
+.senha-adm-wrap{display:flex;align-items:center;justify-content:center;min-height:200px;flex-direction:column;gap:16px;}
+.senha-adm-wrap h3{font-size:18px;font-weight:700;color:var(--marrom);}
+.senha-adm-wrap input{padding:12px 16px;border:2px solid #f3d0e7;border-radius:12px;font-family:'Nunito',sans-serif;font-size:16px;text-align:center;letter-spacing:4px;background:var(--rosa4);outline:none;color:var(--marrom);width:180px;}
+.senha-adm-wrap input:focus{border-color:var(--rosa);}
+
+.sem-resultado{text-align:center;padding:30px;color:var(--cinza);display:none;}
+.sem-resultado i{font-size:40px;color:var(--rosa3);margin-bottom:10px;display:block;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <a href="https://www.instagram.com/meury.cakes2025" target="_blank" class="logo-area">
+      <div class="logo-circulo">🎂</div>
+      <div class="logo-texto">
+        <h1>Meury Cakes</h1>
+        <p>Confeitaria artesanal</p>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a href="https://www.instagram.com/meury.cakes2025" target="_blank" class="btn-insta">
+        <i class="fab fa-instagram"></i> @meury.cakes2025
+      </a>
+      <button class="cart-trigger" onclick="toggleCarrinho()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartBadge"></span>
+      </button>
+    </div>
+  </div>
+  <div class="busca-bar">
+    <i class="fas fa-search"></i>
+    <input type="text" id="pesquisa" placeholder="Pesquisar produto...">
+  </div>
+</header>
+
+<div class="banner">
+  <img src="banner..png" alt="Meury Cakes" onerror="this.style.background='linear-gradient(135deg,#e91e8c,#f472b6)';this.removeAttribute('src')">
+  <div class="banner-overlay">
+    <div class="banner-texto">
+      <h2>Doce como a vida<br>deve ser 🩷</h2>
+      <p>Bolos artesanais feitos com amor</p>
+      <div class="banner-horario"><i class="fas fa-clock"></i> Seg – Dom · 08:00–18:00</div>
+    </div>
+  </div>
+</div>
+
+<button class="btn-adm" onclick="abrirAdm()"><i class="fas fa-lock"></i> ADM</button>
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCarrinho()"></div>
+
+<!-- CARRINHO -->
+<div class="carrinho-lateral" id="carrinhoLateral">
+  <div class="cart-hdr">
+    <h3><i class="fas fa-shopping-cart"></i> Meu Carrinho</h3>
+    <button class="cart-fechar" onclick="toggleCarrinho()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-itens" id="cartItens">
+    <div class="cart-vazio"><i class="fas fa-cookie-bite"></i><p>Seu carrinho está vazio.<br>Adicione alguns doces! 🎂</p></div>
+  </div>
+  <div class="cart-rodape" id="cartRodape" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cartTotal">R$ 0,00</span>
+    </div>
+    <button class="btn-finalizar" onclick="abrirPagamento()"><i class="fas fa-lock"></i> Finalizar Pedido</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="fecharLightbox()">
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-fechar" onclick="fecharLightbox()"><i class="fas fa-times"></i></button>
+  <div class="lightbox-nome" id="lightboxNome"></div>
+</div>
+
+<!-- MAIN -->
+<main>
+  <section class="secao">
+    <div class="secao-titulo">
+      <h2><i class="fas fa-birthday-cake"></i> Bolos</h2>
+      <div class="secao-linha"></div>
+    </div>
+    <div class="produtos-grid" id="gridBolos"></div>
+    <div class="sem-resultado" id="semResultadoBolos"><i class="fas fa-search"></i>Nenhum produto encontrado</div>
+  </section>
+
+  <section class="secao" style="background:var(--branco);">
+    <div class="secao-titulo">
+      <h2><i class="fas fa-star"></i> Bolos Personalizados</h2>
+      <div class="secao-linha"></div>
+    </div>
+    <div class="produtos-grid" id="gridPersonalizados"></div>
+    <div class="sem-resultado" id="semResultadoPersonalizados"><i class="fas fa-search"></i>Nenhum produto encontrado</div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo-footer">Meury Cakes 🎂</div>
+  <p>Feito com amor • Seg–Dom das 08:00 às 18:00</p>
+  <p>Rua Paulo Coelho, 5406 — São Sebastião 2 • (69) 99291-9997</p>
+  <a href="https://www.instagram.com/meury.cakes2025" target="_blank" class="footer-insta">
+    <i class="fab fa-instagram"></i> @meury.cakes2025
+  </a>
+</footer>
+
+<button class="btn-encomenda-fixo" onclick="abrirEncomenda()">
+  <i class="fas fa-pen-fancy"></i> Encomendar Bolo
+</button>
+
+<!-- MODAL ENCOMENDA -->
+<div class="modal-ov" id="modalEncomenda">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3><i class="fas fa-pen-fancy"></i> Encomendar Bolo Personalizado</h3>
+      <button class="modal-fechar" onclick="fecharEncomenda()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-corpo">
+      <div class="aviso-prazo"><i class="fas fa-info-circle"></i><span><strong>Atenção:</strong> Bolos personalizados precisam ser agendados com pelo menos <strong>1 dia de antecedência</strong>.</span></div>
+      <div class="campo"><label>Seu nome</label><input type="text" id="enc-nome" placeholder="Nome completo"></div>
+      <div class="campo-row">
+        <div class="campo"><label>Data de retirada</label><input type="date" id="enc-data" min=""></div>
+        <div class="campo"><label>Horário</label>
+          <select id="enc-hora">
+            <option value="" disabled selected>Escolha</option>
+            <option>08:00</option><option>09:00</option><option>10:00</option>
+            <option>11:00</option><option>12:00</option><option>13:00</option>
+            <option>14:00</option><option>15:00</option><option>16:00</option>
+            <option>17:00</option><option>17:30</option>
+          </select>
+        </div>
+      </div>
+      <div class="campo"><label>Descrição do bolo</label><textarea id="enc-desc" placeholder="Descreva o tema, tamanho, sabor, cor, personagem, mensagem..."></textarea></div>
+      <div class="campo"><label>Telefone / WhatsApp</label><input type="tel" id="enc-tel" placeholder="(69) 9xxxx-xxxx"></div>
+      <button class="btn-modal-principal verde" onclick="enviarEncomenda()"><i class="fab fa-whatsapp"></i> Enviar Encomenda via WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PAGAMENTO -->
+<div class="modal-ov" id="modalPagamento">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3><i class="fas fa-credit-card"></i> Finalizar Pedido</h3>
+      <button class="modal-fechar" onclick="fecharPagamento()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-corpo">
+      <div class="passo ativo" id="passo1">
+        <div class="passos-indicador"><div class="passo-dot ativo"></div><div class="passo-dot"></div><div class="passo-dot"></div></div>
+        <div id="resumo-pagamento"></div>
+        <div class="pix-box">
+          <div class="pix-titulo"><i class="fas fa-qrcode"></i> Pagamento via PIX</div>
+          <div class="pix-codigo" id="pixCodigo">meuryaline87@gmail.com</div>
+          <button class="btn-copiar-pix" onclick="copiarPix()"><i class="fas fa-copy"></i> Copiar Chave PIX</button>
+          <div class="pix-copiado" id="pixCopiado">✔ Chave copiada!</div>
+        </div>
+        <button class="btn-modal-principal" onclick="irPasso2()">Já paguei, continuar <i class="fas fa-arrow-right"></i></button>
+        <button class="btn-modal-voltar" onclick="fecharPagamento()">← Voltar ao carrinho</button>
+      </div>
+      <div class="passo" id="passo2">
+        <div class="passos-indicador"><div class="passo-dot"></div><div class="passo-dot ativo"></div><div class="passo-dot"></div></div>
+        <div id="aviso-prazo-carrinho"></div>
+        <div class="retirada-info"><strong>📍 Local de Retirada</strong><br>Rua Paulo Coelho, 5406 — São Sebastião 2<br><br><strong>⏰ Horário:</strong><br>Segunda a Domingo: 08:00 às 18:00</div>
+        <div class="campo"><label>Seu nome</label><input type="text" id="ret-nome" placeholder="Nome para retirada"></div>
+        <div class="campo-row">
+          <div class="campo"><label>Data de retirada</label><input type="date" id="ret-data" min=""></div>
+          <div class="campo"><label>Horário</label>
+            <select id="ret-hora">
+              <option value="" disabled selected>Horário</option>
+              <option>08:00</option><option>09:00</option><option>10:00</option>
+              <option>11:00</option><option>12:00</option><option>13:00</option>
+              <option>14:00</option><option>15:00</option><option>16:00</option>
+              <option>17:00</option><option>17:30</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-modal-principal" onclick="irPasso3()">Continuar <i class="fas fa-arrow-right"></i></button>
+        <button class="btn-modal-voltar" onclick="irPasso(1)">← Voltar</button>
+      </div>
+      <div class="passo" id="passo3">
+        <div class="passos-indicador"><div class="passo-dot"></div><div class="passo-dot"></div><div class="passo-dot ativo"></div></div>
+        <div id="resumo-final"></div>
+        <button class="btn-modal-principal verde" onclick="confirmarPedido()"><i class="fab fa-whatsapp"></i> Confirmar via WhatsApp</button>
+        <button class="btn-modal-voltar" onclick="irPasso(2)">← Voltar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ADM -->
+<div class="modal-ov adm-ov" id="modalAdm">
+  <div class="modal-box adm-box">
+    <div class="modal-hdr">
+      <h3><i class="fas fa-cog"></i> Painel Administrativo</h3>
+      <button class="modal-fechar" onclick="fecharAdm()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="admConteudo">
+      <div id="admSenha" class="modal-corpo">
+        <div class="senha-adm-wrap">
+          <h3>🔒 Acesso ADM</h3>
+          <p style="font-size:13px;color:var(--cinza);text-align:center">Digite a senha para acessar o painel</p>
+          <input type="password" id="inputSenhaAdm" placeholder="••••" onkeydown="if(event.key==='Enter')verificarSenha()">
+          <button class="btn-modal-principal" onclick="verificarSenha()" style="max-width:180px"><i class="fas fa-unlock"></i> Entrar</button>
+          <p id="erroSenha" style="font-size:12px;color:#ef4444;display:none;">Senha incorreta</p>
+        </div>
+      </div>
+      <div id="admPainel" style="display:none;">
+        <div class="adm-tabs">
+          <button class="adm-tab ativa" onclick="setAdmTab(this,'admPrecos')">💰 Preços</button>
+          <button class="adm-tab" onclick="setAdmTab(this,'admAdicionar')">➕ Adicionar</button>
+          <button class="adm-tab" onclick="setAdmTab(this,'admPedidos')">📋 Pedidos</button>
+          <button class="adm-tab" onclick="setAdmTab(this,'admConfig')">⚙️ Config</button>
+        </div>
+        <div class="modal-corpo" style="padding-top:0;">
+          <!-- PREÇOS -->
+          <div class="adm-pane ativa" id="admPrecos">
+            <p style="font-size:12px;color:var(--cinza);margin:12px 0 16px;">Preços salvos permanentemente no dispositivo</p>
+            <div id="listaPrecosAdm"></div>
+          </div>
+          <!-- ADICIONAR PRODUTO -->
+          <div class="adm-pane" id="admAdicionar">
+            <div class="add-prod-form">
+              <h4><i class="fas fa-plus-circle" style="color:var(--rosa)"></i> Novo Produto</h4>
+              <div class="campo"><label>Nome do produto</label><input type="text" id="npNome" placeholder="Ex: Bolo de Limão"></div>
+              <div class="campo"><label>Descrição</label><input type="text" id="npDesc" placeholder="Ex: Massa fofinha com cobertura..."></div>
+              <div class="campo-row">
+                <div class="campo"><label>Preço (R$)</label><input type="number" id="npPreco" placeholder="0,00" step="0.01" min="0"></div>
+                <div class="campo"><label>Categoria</label>
+                  <select id="npTipo">
+                    <option value="simples">Bolos</option>
+                    <option value="personalizado">Personalizados</option>
+                  </select>
+                </div>
+              </div>
+              <div class="campo"><label>URL da imagem (opcional)</label><input type="url" id="npImg" placeholder="https://..." oninput="previewImg(this)"></div>
+              <img id="npImgPreview" class="img-preview" src="" alt="Preview">
+              <button class="btn-modal-principal" onclick="adicionarProdutoAdm()"><i class="fas fa-save"></i> Salvar Produto</button>
+            </div>
+            <div id="produtosAdicionadosAdm"></div>
+          </div>
+          <!-- PEDIDOS -->
+          <div class="adm-pane" id="admPedidos">
+            <p style="font-size:12px;color:var(--cinza);margin:12px 0 16px;">Pedidos enviados nesta sessão</p>
+            <div id="listaPedidosAdm"><div style="text-align:center;padding:30px;color:var(--cinza);"><i class="fas fa-inbox" style="font-size:36px;color:var(--rosa3);display:block;margin-bottom:10px;"></i>Nenhum pedido ainda</div></div>
+          </div>
+          <!-- CONFIG -->
+          <div class="adm-pane" id="admConfig">
+            <div class="config-item">
+              <div><div class="config-label">Loja aberta</div><div class="config-sub">Exibir ou ocultar botões de compra</div></div>
+              <label class="toggle"><input type="checkbox" id="toggleLoja" checked onchange="toggleLojaAberta()"><span class="toggle-slider"></span></label>
+            </div>
+            <div style="margin-top:16px;">
+              <div class="config-label" style="margin-bottom:8px;">🔑 Alterar senha ADM</div>
+              <div style="display:flex;gap:8px;">
+                <input type="password" id="novaSenhaAdm" placeholder="Nova senha" style="flex:1;padding:10px 12px;border:2px solid #f3d0e7;border-radius:10px;font-family:'Nunito',sans-serif;font-size:14px;background:var(--rosa4);outline:none;color:var(--marrom);">
+                <button class="btn-adm-salvar" onclick="salvarNovaSenha()">Salvar</button>
+              </div>
+            </div>
+            <button class="btn-modal-principal" style="margin-top:20px;background:linear-gradient(135deg,var(--cinza),#374151);" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sair do ADM</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+// BANCO DE DADOS — localStorage
+// ══════════════════════════════════════
+const DB = {
+  // Retorna todos os preços customizados
+  getPrecos(){ try{ return JSON.parse(localStorage.getItem('mc_precos')||'{}'); }catch(e){ return {}; } },
+  // Salva preço de um produto
+  setPreco(nome, val){ const p=this.getPrecos(); p[nome]=val; localStorage.setItem('mc_precos', JSON.stringify(p)); },
+  // Retorna produtos extras adicionados pelo ADM
+  getProdutosAdm(){ try{ return JSON.parse(localStorage.getItem('mc_produtos_adm')||'[]'); }catch(e){ return []; } },
+  setProdutosAdm(lista){ localStorage.setItem('mc_produtos_adm', JSON.stringify(lista)); },
+  // Retorna senha salva
+  getSenha(){ return localStorage.getItem('mc_senha_adm') || '1234'; },
+  setSenha(s){ localStorage.setItem('mc_senha_adm', s); },
+  // Loja aberta
+  getLojaAberta(){ return localStorage.getItem('mc_loja') !== 'fechada'; },
+  setLojaAberta(v){ localStorage.setItem('mc_loja', v ? 'aberta' : 'fechada'); }
+};
+
+// ══════════════════════════════════════
+// DADOS INICIAIS DOS PRODUTOS
+// ══════════════════════════════════════
+const PRODUTOS_BASE = [
+ 
+
+// Bolos simples
+  {nome:'Bolo Vulcão', preco:50, desc:'Bolo simples de massa, recheado e super saboroso.', img:'bolo simples1.jpeg', tipo:'simples', badge:'Popular'},
+  {nome:'Bolo de Beijinho', preco:75, desc:'1 kg massa de chocolate com recheio de ninho.', img:'simples2.jpeg', tipo:'simples'},
+  {nome:'Bolo Amanteigado Ninho', preco:50, desc:'1 kg massa amanteigada com cobertura de ninho.', img:'simples3.jpeg', tipo:'simples'},
+  {nome:'Bolo Caseiro Baunilha', preco:25, desc:'Bolo simples de baunilha, fofinho e gostoso.', img:'bolo caseiro2.jpeg', tipo:'simples'},
+  {nome:'Bolo de Cenoura', preco:45, desc:'Bolo de cenoura com cobertura de chocolate.', img:'bolos simples2.jpeg', tipo:'simples'},
+  {nome:'Bolo de Milho', preco:35, desc:'Bolo simples de massa amanteigada com milho.', img:'bolo simples3.jpeg', tipo:'simples'},
+  {nome:'Bolo de Banana', preco:50, desc:'Delicioso bolo de banana caseiro.', img:'bolo simples4.jpeg', tipo:'simples'},
+  {nome:'Taça da Felicidade', preco:120, desc:'Taça da felicidade 1 litro — irresistível!', img:'taça da felicidade.jpeg', tipo:'simples'},
+  {nome:'Ovo de Páscoa Ninho', preco:50, desc:'Ovo de páscoa leite ninho 250g.', img:'ovo da pascoa1.jpeg', tipo:'simples'},
+  {nome:'Ovo de Páscoa Dois Amores', preco:50, desc:'Ovo de páscoa dois amores 250g.', img:'ovo da pascoa2.jpeg', tipo:'simples'},
+  {nome:'Ovo de Páscoa Beijinho', preco:50, desc:'Ovo de páscoa beijinho 250g.', img:'ovo da pascoa3.jpeg', tipo:'simples'},
+  {nome:'Ovo de Páscoa Chocolate', preco:50, desc:'Ovo de páscoa chocolate 250g.', img:'ovo da pascoa4.jpeg', tipo:'simples'},
+  {nome:'Pudim', preco:40, desc:'Pudim caseiro cremoso e delicioso.', img:'pudim.jpeg', tipo:'simples'},
+  {nome:'Bolo Pote Cupuaçu', preco:13, desc:'Massa amanteigada com castanha do Brasil e geleia de cupuaçu.', img:'bolo pote2.jpeg', tipo:'simples'},
+  {nome:'Bolo Pote Chocolate', preco:10, desc:'Bolo de pote de chocolate irresistível.', img:'BOLO DE POTE.jpeg', tipo:'simples'},
+  {nome:'Mini Bolinhos', preco:15, desc:'Mini bolinhos de chocolate gostosos.', img:'BOLINHOS 2.jpeg', tipo:'simples'},
+ 
+ 
+ 
+  // Personalizados
+  {nome:'Poderoso Chefão', preco:150, desc:'2 kg massa de chocolate, decoração personalizada.', img:'bolo poderoso chefinho.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Time Corinthians', preco:85, desc:'1 kg massa amanteigada, decoração do time.', img:'bolo do Corinthians .jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Time Flamengo', preco:85, desc:'1 kg massa de chocolate com recheio especial.', img:'bolo do fla.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Homem Aranha', preco:85, desc:'1 kg bolo caseiro, decoração Homem Aranha.', img:'homem aranha.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Chamas 2kg', preco:150, desc:'2 kg, decoração com chamas e efeito especial.', img:'bolo flame.png', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário Chocolate 1kg', preco:75, desc:'1 kg massa de chocolate e recheio de chocolate.', img:'bolo6.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário Chocolate 2kg', preco:150, desc:'2 kg massa de chocolate com recheio de chocolate.', img:'bolo7.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário Ninho Abacaxi', preco:85, desc:'1 kg massa amanteigada, recheio de ninho com abacaxi.', img:'bolo8.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Combo Especial', preco:150, desc:'Bolo + cupcake + brigadeiro — a combinação perfeita.', img:'CENTRO DE BRIGADEIROS.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário Prestígio 2kg', preco:150, desc:'2 kg massa de chocolate com recheio de prestígio.', img:'bolo9.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário Chocolate', preco:85, desc:'Bolo de chocolate com cobertura de chocolate.', img:'bolo1.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário Dois Amores', preco:115, desc:'1,5 kg massa de chocolate com recheio de dois amores.', img:'bolo2.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário 1kg', preco:85, desc:'Bolo de 1 kg personalizado.', img:'bolo3.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário Ninho Morango', preco:85, desc:'1 kg leite ninho com morango.', img:'bolo10.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Time 2kg Ninho', preco:150, desc:'2 kg massa de chocolate com recheio de ninho.', img:'bolo5.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário 2kg Ninho', preco:150, desc:'2 kg massa de chocolate com recheio de ninho.', img:'bolo11.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário 2kg Amanteigado', preco:150, desc:'2 kg massa amanteigada com recheio de ninho.', img:'bolo12.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário 4 Leites 1kg', preco:75, desc:'1 kg massa amanteigada com recheio de 4 leites.', img:'bolo13.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário 4kg', preco:300, desc:'4 kg massa amanteigada com recheio de 4 leites.', img:'bolo14.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário Amanteigado', preco:75, desc:'1 kg massa amanteigada com recheio de 4 leites.', img:'bolo15.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário Choc. 1kg', preco:60, desc:'Massa de chocolate com recheio de chocolate.', img:'bolo16.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário 2kg Dois Amores', preco:150, desc:'2 kg massa amanteigada com recheio dois amores.', img:'bolo18.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Bolo Aniversário 4kg', preco:300, desc:'4 kg massa amanteigada com recheio dois amores.', img:'bolos19.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Cupcake', preco:3, desc:'Cupcake decorado, vendido por unidade.', img:'COPKEIK.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Cupcake Decorado', preco:3, desc:'Cupcake decorado especial.', img:'copcake2.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  {nome:'Cupcake Especial', preco:3, desc:'Cupcake artesanal especial.', img:'capcake2.jpeg', tipo:'personalizado', badge:'Personalizado'},
+  
+];
+
+// ══════════════════════════════════════
+// ESTADO
+// ══════════════════════════════════════
+const WPP = '556992919997';
+const PIX_CHAVE = 'meuryaline87@gmail.com';
+let cart = [];
+let pedidosAdm = [];
+let admLogado = false;
+let lojaAberta = DB.getLojaAberta();
+
+// ══════════════════════════════════════
+// RENDERIZAÇÃO DOS PRODUTOS
+// ══════════════════════════════════════
+function getPrecoAtual(nome, precoBase) {
+  const precos = DB.getPrecos();
+  return precos[nome] !== undefined ? precos[nome] : precoBase;
+}
+
+function formatPreco(val) {
+  return 'R$ ' + parseFloat(val).toFixed(2).replace('.', ',');
+}
+
+function criarCardHTML(p) {
+  const preco = getPrecoAtual(p.nome, p.preco);
+  const badgeHTML = p.badge ? `<span class="produto-badge">${p.badge}</span>` : '';
+  const precoDisplay = p.nome.toLowerCase().includes('combo') && preco === p.preco
+    ? 'A partir ' + formatPreco(preco)
+    : formatPreco(preco);
+  return `
+    <div class="produto-card" data-nome="${p.nome}" data-preco="${preco}" data-tipo="${p.tipo}">
+      <div class="produto-img-wrap" onclick="abrirLightbox('${p.img}','${p.nome.replace(/'/g,"\\'")}')">
+        <img src="${p.img}" alt="${p.nome}" onerror="this.style.background='#fce7f3';this.removeAttribute('src')">
+        ${badgeHTML}
+      </div>
+      <div class="produto-body">
+        <div class="produto-nome">${p.nome}</div>
+        <div class="produto-desc">${p.desc}</div>
+        <div class="produto-footer">
+          <span class="produto-preco">${precoDisplay}</span>
+          <button class="btn-comprar" onclick="adicionarCarrinho(this)"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderizarProdutos() {
+  const precos = DB.getPrecos();
+  const produtosAdm = DB.getProdutosAdm();
+  const todos = [...PRODUTOS_BASE, ...produtosAdm];
+
+  let htmlSimples = '', htmlPerso = '';
+  todos.forEach(p => {
+    // Aplica preço customizado
+    const pc = {...p, preco: getPrecoAtual(p.nome, p.preco)};
+    if (p.tipo === 'simples') htmlSimples += criarCardHTML(pc);
+    else htmlPerso += criarCardHTML(pc);
+  });
+
+  document.getElementById('gridBolos').innerHTML = htmlSimples;
+  document.getElementById('gridPersonalizados').innerHTML = htmlPerso;
+
+  // Aplica estado loja
+  if (!lojaAberta) {
+    document.querySelectorAll('.btn-comprar').forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
+  }
+}
+
+// ══════════════════════════════════════
+// CARRINHO
+// ══════════════════════════════════════
+function adicionarCarrinho(btn) {
+  if (!lojaAberta) { showToast('⏰ Loja fechada no momento!'); return; }
+  const card = btn.closest('.produto-card');
+  const nome  = card.dataset.nome;
+  const preco = parseFloat(card.dataset.preco);
+  const tipo  = card.dataset.tipo || 'simples';
+  const imgEl = card.querySelector('img');
+  const img   = imgEl ? imgEl.src : '';
+
+  const ex = cart.find(i => i.nome === nome);
+  if (ex) ex.qtd++;
+  else cart.push({ nome, preco, img, qtd: 1, tipo });
+
+  renderCart();
+  showToast('🎂 ' + nome + ' adicionado!');
+  btn.classList.add('adicionado');
+  btn.innerHTML = '<i class="fas fa-check"></i> Adicionado';
+  setTimeout(() => { btn.classList.remove('adicionado'); btn.innerHTML = '<i class="fas fa-plus"></i> Adicionar'; }, 2000);
+}
+
+function removerItem(i) { cart.splice(i, 1); renderCart(); }
+function mudaQtd(i, d) { cart[i].qtd += d; if (cart[i].qtd < 1) cart.splice(i, 1); renderCart(); }
+
+function renderCart() {
+  const el  = document.getElementById('cartItens');
+  const rd  = document.getElementById('cartRodape');
+  const bd  = document.getElementById('cartBadge');
+  const total = cart.reduce((s, i) => s + i.preco * i.qtd, 0);
+  const count = cart.reduce((s, i) => s + i.qtd, 0);
+  bd.textContent = count;
+  bd.style.display = count > 0 ? 'flex' : 'none';
+  document.getElementById('cartTotal').textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+  if (!cart.length) {
+    el.innerHTML = '<div class="cart-vazio"><i class="fas fa-cookie-bite"></i><p>Seu carrinho está vazio.<br>Adicione alguns doces! 🎂</p></div>';
+    rd.style.display = 'none'; return;
+  }
+  rd.style.display = 'block';
+  el.innerHTML = cart.map((item, i) => `
+    <div class="item-carrinho">
+      <img class="item-carrinho-img" src="${item.img}" alt="${item.nome}" onerror="this.style.background='#fce7f3';this.removeAttribute('src')">
+      <div class="item-info">
+        <div class="item-nome">${item.nome}</div>
+        <div class="item-preco">R$ ${(item.preco * item.qtd).toFixed(2).replace('.', ',')}</div>
+        <div class="item-qtd">
+          <button class="qtd-btn" onclick="mudaQtd(${i},-1)">−</button>
+          <span class="qtd-num">${item.qtd}</span>
+          <button class="qtd-btn" onclick="mudaQtd(${i},1)">+</button>
+        </div>
+      </div>
+      <button class="item-del" onclick="removerItem(${i})"><i class="fas fa-trash"></i></button>
+    </div>`).join('');
+}
+
+function toggleCarrinho() {
+  document.getElementById('carrinhoLateral').classList.toggle('aberto');
+  document.getElementById('cartOverlay').classList.toggle('aberto');
+}
+
+// ══════════════════════════════════════
+// PESQUISA
+// ══════════════════════════════════════
+document.getElementById('pesquisa').addEventListener('input', function () {
+  const v = this.value.toLowerCase().trim();
+  let visB = 0, visP = 0;
+  document.querySelectorAll('#gridBolos .produto-card').forEach(c => { const s=c.innerText.toLowerCase().includes(v); c.style.display=s?'':'none'; if(s)visB++; });
+  document.querySelectorAll('#gridPersonalizados .produto-card').forEach(c => { const s=c.innerText.toLowerCase().includes(v); c.style.display=s?'':'none'; if(s)visP++; });
+  document.getElementById('semResultadoBolos').style.display = visB===0?'block':'none';
+  document.getElementById('semResultadoPersonalizados').style.display = visP===0?'block':'none';
+});
+
+// ══════════════════════════════════════
+// LIGHTBOX
+// ══════════════════════════════════════
+function abrirLightbox(src, nome) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxNome').textContent = nome;
+  document.getElementById('lightbox').classList.add('aberta');
+  document.body.style.overflow = 'hidden';
+}
+function fecharLightbox() {
+  document.getElementById('lightbox').classList.remove('aberta');
+  document.body.style.overflow = '';
+}
+
+// ══════════════════════════════════════
+// MODAL ENCOMENDA
+// ══════════════════════════════════════
+function abrirEncomenda() {
+  const amanha = new Date(); amanha.setDate(amanha.getDate()+1);
+  document.getElementById('enc-data').min = amanha.toISOString().split('T')[0];
+  document.getElementById('enc-data').value = '';
+  document.getElementById('modalEncomenda').classList.add('aberto');
+}
+function fecharEncomenda() { document.getElementById('modalEncomenda').classList.remove('aberto'); }
+
+function enviarEncomenda() {
+  const nome=document.getElementById('enc-nome').value.trim();
+  const data=document.getElementById('enc-data').value;
+  const hora=document.getElementById('enc-hora').value;
+  const desc=document.getElementById('enc-desc').value.trim();
+  const tel=document.getElementById('enc-tel').value.trim();
+  if(!nome||!data||!hora||!desc){ showToast('⚠️ Preencha todos os campos!'); return; }
+  const minData=new Date(); minData.setDate(minData.getDate()+1); minData.setHours(0,0,0,0);
+  if(new Date(data+'T00:00:00')<minData){ showToast('⚠️ Escolha uma data com 1 dia de antecedência!'); return; }
+  const[y,m,d]=data.split('-');
+  const msg=`🎂 *ENCOMENDA — Meury Cakes*\n\n👤 *Nome:* ${nome}\n📅 *Data:* ${d}/${m}/${y}\n⏰ *Horário:* ${hora}\n📱 *Telefone:* ${tel||'Não informado'}\n\n📝 *Bolo:*\n${desc}`;
+  window.open('https://wa.me/'+WPP+'?text='+encodeURIComponent(msg),'_blank');
+  fecharEncomenda(); showToast('✔ Encomenda enviada!');
+}
+
+// ══════════════════════════════════════
+// MODAL PAGAMENTO
+// ══════════════════════════════════════
+function temPersonalizado() { return cart.some(i=>i.tipo==='personalizado'); }
+
+function abrirPagamento() {
+  if(!cart.length){ showToast('Carrinho vazio!'); return; }
+  toggleCarrinho();
+  renderResumoPagamento();
+  irPasso(1);
+  if(temPersonalizado()){
+    const amanha=new Date(); amanha.setDate(amanha.getDate()+1);
+    document.getElementById('ret-data').min=amanha.toISOString().split('T')[0];
+    document.getElementById('aviso-prazo-carrinho').innerHTML='<div class="aviso-prazo"><i class="fas fa-info-circle"></i><span><strong>Atenção:</strong> Seu pedido contém bolos personalizados — retirada com mínimo <strong>1 dia de antecedência</strong>.</span></div>';
+  } else {
+    const min=new Date(Date.now()+2*3600000);
+    document.getElementById('ret-data').min=min.toISOString().split('T')[0];
+    document.getElementById('aviso-prazo-carrinho').innerHTML='<div class="aviso-prazo"><i class="fas fa-clock"></i><span>Bolos simples podem ser retirados a partir de <strong>2 horas</strong> após o pedido.</span></div>';
+  }
+  document.getElementById('modalPagamento').classList.add('aberto');
+}
+function fecharPagamento() { document.getElementById('modalPagamento').classList.remove('aberto'); }
+function irPasso(n) { document.querySelectorAll('.passo').forEach((p,i)=>p.classList.toggle('ativo',i+1===n)); }
+function irPasso2() { irPasso(2); }
+function irPasso3() {
+  const nome=document.getElementById('ret-nome').value.trim();
+  const data=document.getElementById('ret-data').value;
+  const hora=document.getElementById('ret-hora').value;
+  if(!nome||!data||!hora){ showToast('⚠️ Preencha todos os campos!'); return; }
+  if(temPersonalizado()){
+    const amanha=new Date(); amanha.setDate(amanha.getDate()+1); amanha.setHours(0,0,0,0);
+    if(new Date(data+'T00:00:00')<amanha){ showToast('⚠️ Personalizado: mínimo 1 dia de antecedência!'); return; }
+  } else {
+    const minR=new Date(Date.now()+2*3600000);
+    if(new Date(data+'T'+hora+':00')<minR){ showToast('⚠️ Mínimo 2 horas para retirada!'); return; }
+  }
+  renderResumoFinal(); irPasso(3);
+}
+
+function renderResumoPagamento() {
+  const total=cart.reduce((s,i)=>s+i.preco*i.qtd,0);
+  const rows=cart.map(i=>`<div class="resumo-item"><span>${i.qtd}× ${i.nome}</span><span>R$ ${(i.preco*i.qtd).toFixed(2).replace('.',',')}</span></div>`).join('');
+  document.getElementById('resumo-pagamento').innerHTML=`<div class="resumo-pedido"><div class="resumo-titulo">Resumo do Pedido</div>${rows}<div class="resumo-total"><span class="label">Total</span><span class="val">R$ ${total.toFixed(2).replace('.',',')}</span></div></div>`;
+  document.getElementById('pixCodigo').textContent=PIX_CHAVE;
+}
+
+function renderResumoFinal() {
+  const total=cart.reduce((s,i)=>s+i.preco*i.qtd,0);
+  const rows=cart.map(i=>`<div class="resumo-item"><span>${i.qtd}× ${i.nome}</span><span>R$ ${(i.preco*i.qtd).toFixed(2).replace('.',',')}</span></div>`).join('');
+  const data=document.getElementById('ret-data').value;
+  const[y,m,d]=data.split('-');
+  const hora=document.getElementById('ret-hora').value;
+  document.getElementById('resumo-final').innerHTML=`<div class="resumo-pedido"><div class="resumo-titulo">Confirmar Pedido</div>${rows}<div class="resumo-item"><span>📅 Retirada</span><span>${d}/${m}/${y} às ${hora}</span></div><div class="resumo-item"><span>📍 Local</span><span>Rua Paulo Coelho, 5406</span></div><div class="resumo-total"><span class="label">Total</span><span class="val">R$ ${total.toFixed(2).replace('.',',')}</span></div></div>`;
+}
+
+function copiarPix() {
+  const copia = txt => navigator.clipboard ? navigator.clipboard.writeText(txt) : (()=>{ const el=document.createElement('textarea');el.value=txt;document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el);return Promise.resolve(); })();
+  copia(PIX_CHAVE).then(()=>{ const el=document.getElementById('pixCopiado');el.style.display='block';setTimeout(()=>el.style.display='none',2500); }).catch(()=>{});
+}
+
+function confirmarPedido() {
+  const total=cart.reduce((s,i)=>s+i.preco*i.qtd,0);
+  const nome=document.getElementById('ret-nome').value;
+  const data=document.getElementById('ret-data').value;
+  const[y,m,d]=data.split('-');
+  const hora=document.getElementById('ret-hora').value;
+  let msg=`🎂 *PEDIDO — Meury Cakes*\n\n*Itens:*\n`;
+  cart.forEach(i=>msg+=`• ${i.qtd}× ${i.nome} — R$ ${(i.preco*i.qtd).toFixed(2).replace('.',',')}\n`);
+  msg+=`\n💰 *Total:* R$ ${total.toFixed(2).replace('.',',')}\n💳 *Pagamento:* PIX\n\n🏪 *Retirada*\n👤 ${nome}\n📅 ${d}/${m}/${y} às ${hora}\n📍 Rua Paulo Coelho, 5406 — São Sebastião 2`;
+  pedidosAdm.unshift({id:'P'+Date.now().toString().slice(-5),nome,data:`${d}/${m}/${y}`,hora,itens:[...cart],total:total.toFixed(2),ts:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});
+  window.open('https://wa.me/'+WPP+'?text='+encodeURIComponent(msg),'_blank');
+  fecharPagamento(); cart=[]; renderCart(); showToast('✔ Pedido enviado com sucesso!');
+}
+
+// ══════════════════════════════════════
+// ADM
+// ══════════════════════════════════════
+function abrirAdm() {
+  document.getElementById('modalAdm').classList.add('aberto');
+  if(!admLogado){
+    document.getElementById('admSenha').style.display='block';
+    document.getElementById('admPainel').style.display='none';
+    document.getElementById('inputSenhaAdm').value='';
+    document.getElementById('erroSenha').style.display='none';
+    setTimeout(()=>document.getElementById('inputSenhaAdm').focus(),200);
+  } else {
+    renderAdmPrecos();
+    renderProdutosAdicionadosAdm();
+  }
+}
+function fecharAdm() { document.getElementById('modalAdm').classList.remove('aberto'); }
+
+function verificarSenha() {
+  const v=document.getElementById('inputSenhaAdm').value;
+  if(v===DB.getSenha()){
+    admLogado=true;
+    document.getElementById('admSenha').style.display='none';
+    document.getElementById('admPainel').style.display='block';
+    document.getElementById('toggleLoja').checked=DB.getLojaAberta();
+    renderAdmPrecos();
+    renderAdmPedidos();
+    renderProdutosAdicionadosAdm();
+  } else {
+    document.getElementById('erroSenha').style.display='block';
+    document.getElementById('inputSenhaAdm').value='';
+    document.getElementById('inputSenhaAdm').focus();
+  }
+}
+
+function logout() { admLogado=false; fecharAdm(); }
+
+function setAdmTab(btn, paneId) {
+  document.querySelectorAll('.adm-tab').forEach(t=>t.classList.remove('ativa'));
+  document.querySelectorAll('.adm-pane').forEach(p=>p.classList.remove('ativa'));
+  btn.classList.add('ativa');
+  document.getElementById(paneId).classList.add('ativa');
+  if(paneId==='admPedidos') renderAdmPedidos();
+  if(paneId==='admPrecos') renderAdmPrecos();
+  if(paneId==='admAdicionar') renderProdutosAdicionadosAdm();
+}
+
+// ── PREÇOS — Salvos no localStorage ──
+function renderAdmPrecos() {
+  const precos = DB.getPrecos();
+  const produtosAdm = DB.getProdutosAdm();
+  const todos = [...PRODUTOS_BASE, ...produtosAdm];
+  const seen = new Set();
+  let html = '';
+  todos.forEach(p => {
+    if(seen.has(p.nome)) return;
+    seen.add(p.nome);
+    const precoAtual = precos[p.nome] !== undefined ? precos[p.nome] : p.preco;
+    html += `
+      <div class="adm-card">
+        <div class="adm-card-header">
+          <img src="${p.img}" alt="${p.nome}" onerror="this.style.background='#fce7f3';this.removeAttribute('src')">
+          <div class="adm-card-info">
+            <div class="adm-card-nome">${p.nome}</div>
+            <div class="adm-card-preco-atual">Atual: R$ ${parseFloat(precoAtual).toFixed(2).replace('.',',')}</div>
+          </div>
+        </div>
+        <div class="adm-preco-input">
+          <input type="number" step="0.01" min="0" placeholder="Novo preço (R$)" id="preco_${encodeURIComponent(p.nome)}">
+          <button class="btn-adm-salvar" onclick="salvarPreco('${p.nome.replace(/'/g,"\\'")}')">Salvar</button>
+        </div>
+      </div>`;
+  });
+  document.getElementById('listaPrecosAdm').innerHTML = html;
+}
+
+function salvarPreco(nome) {
+  // ← BUG CORRIGIDO: salva no localStorage (persistente)
+  const id = encodeURIComponent(nome);
+  const input = document.getElementById('preco_' + id);
+  const val = parseFloat(input.value);
+  if(isNaN(val)||val<0){ showToast('⚠️ Preço inválido'); return; }
+
+  // Salva no banco
+  DB.setPreco(nome, val);
+
+  // Atualiza os cards na página sem recarregar
+  document.querySelectorAll('.produto-card').forEach(card => {
+    if(card.dataset.nome === nome){
+      card.dataset.preco = val;
+      const precoEl = card.querySelector('.produto-preco');
+      if(precoEl && !precoEl.textContent.includes('partir')){
+        precoEl.textContent = 'R$ ' + val.toFixed(2).replace('.',',');
+      }
+    }
+  });
+
+  showToast('✔ Preço de "' + nome + '" salvo!');
+  input.value = '';
+  // Atualiza o "Atual:" no painel
+  renderAdmPrecos();
+}
+
+// ── ADICIONAR PRODUTO ──
+function previewImg(input) {
+  const prev = document.getElementById('npImgPreview');
+  if(input.value){
+    prev.src = input.value;
+    prev.classList.add('visivel');
+    prev.onerror = () => { prev.classList.remove('visivel'); };
+  } else {
+    prev.classList.remove('visivel');
+  }
+}
+
+function adicionarProdutoAdm() {
+  const nome  = document.getElementById('npNome').value.trim();
+  const desc  = document.getElementById('npDesc').value.trim();
+  const preco = parseFloat(document.getElementById('npPreco').value);
+  const tipo  = document.getElementById('npTipo').value;
+  const img   = document.getElementById('npImg').value.trim() || 'bolo simples1.jpeg';
+
+  if(!nome||!desc||isNaN(preco)||preco<0){ showToast('⚠️ Preencha nome, descrição e preço!'); return; }
+
+  const lista = DB.getProdutosAdm();
+  if(lista.find(p=>p.nome===nome)|| PRODUTOS_BASE.find(p=>p.nome===nome)){
+    showToast('⚠️ Já existe um produto com esse nome!'); return;
+  }
+
+  const novo = { nome, desc, preco, img, tipo, badge: tipo==='personalizado'?'Personalizado':null, adm:true };
+  lista.push(novo);
+  DB.setProdutosAdm(lista);
+
+  // Limpa campos
+  document.getElementById('npNome').value='';
+  document.getElementById('npDesc').value='';
+  document.getElementById('npPreco').value='';
+  document.getElementById('npImg').value='';
+  document.getElementById('npImgPreview').classList.remove('visivel');
+
+  // Atualiza grids e painel
+  renderizarProdutos();
+  renderProdutosAdicionadosAdm();
+  renderAdmPrecos();
+  showToast('✔ Produto "' + nome + '" adicionado!');
+}
+
+function renderProdutosAdicionadosAdm() {
+  const lista = DB.getProdutosAdm();
+  const cont = document.getElementById('produtosAdicionadosAdm');
+  if(!lista.length){ cont.innerHTML='<p style="font-size:13px;color:var(--cinza);text-align:center;padding:16px;">Nenhum produto adicionado ainda.</p>'; return; }
+  cont.innerHTML = '<p style="font-size:12px;font-weight:700;color:var(--rosa);margin-bottom:10px;">Produtos adicionados:</p>' +
+    lista.map((p,i) => `
+      <div class="adm-card" style="display:flex;align-items:center;gap:10px;">
+        <img src="${p.img}" style="width:44px;height:44px;border-radius:8px;object-fit:cover;background:#f3d0e7;flex-shrink:0;" onerror="this.style.background='#fce7f3';this.removeAttribute('src')">
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:13px;font-weight:700;color:var(--marrom);">${p.nome}</div>
+          <div style="font-size:12px;color:var(--rosa);">R$ ${parseFloat(p.preco).toFixed(2).replace('.',',')}</div>
+        </div>
+        <button class="btn-adm-del" onclick="deletarProdutoAdm(${i})"><i class="fas fa-trash"></i></button>
+      </div>`).join('');
+}
+
+function deletarProdutoAdm(idx) {
+  if(!confirm('Remover este produto?')) return;
+  const lista = DB.getProdutosAdm();
+  lista.splice(idx, 1);
+  DB.setProdutosAdm(lista);
+  renderizarProdutos();
+  renderProdutosAdicionadosAdm();
+  renderAdmPrecos();
+  showToast('Produto removido.');
+}
+
+// ── PEDIDOS ──
+function renderAdmPedidos() {
+  const el = document.getElementById('listaPedidosAdm');
+  if(!pedidosAdm.length){ el.innerHTML='<div style="text-align:center;padding:30px;color:var(--cinza);"><i class="fas fa-inbox" style="font-size:36px;color:var(--rosa3);display:block;margin-bottom:10px;"></i>Nenhum pedido ainda</div>'; return; }
+  el.innerHTML = pedidosAdm.map(p=>`
+    <div class="pedido-adm">
+      <div class="pedido-adm-header"><span class="pedido-adm-id">#${p.id}</span><span class="pedido-adm-hora">${p.ts} • ${p.data} às ${p.hora}</span></div>
+      <div class="pedido-adm-itens">👤 ${p.nome}<br>${p.itens.map(i=>`${i.qtd}× ${i.nome}`).join('<br>')}</div>
+      <div class="pedido-adm-total">R$ ${p.total.replace('.',',')}</div>
+    </div>`).join('');
+}
+
+// ── CONFIG ──
+function toggleLojaAberta() {
+  lojaAberta = document.getElementById('toggleLoja').checked;
+  DB.setLojaAberta(lojaAberta);
+  document.querySelectorAll('.btn-comprar').forEach(b => { b.disabled=!lojaAberta; b.style.opacity=lojaAberta?'1':'0.5'; });
+  showToast(lojaAberta ? '✔ Loja aberta!' : '⏰ Loja fechada');
+}
+
+function salvarNovaSenha() {
+  const v = document.getElementById('novaSenhaAdm').value.trim();
+  if(!v||v.length<4){ showToast('⚠️ Senha muito curta (mín. 4 caracteres)'); return; }
+  DB.setSenha(v);
+  document.getElementById('novaSenhaAdm').value='';
+  showToast('✔ Senha alterada com sucesso!');
+}
+
+// ══════════════════════════════════════
+// TOAST + INICIALIZAÇÃO
+// ══════════════════════════════════════
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape'){ fecharLightbox();fecharAdm();fecharEncomenda();fecharPagamento(); }
+});
+
+// ← INICIALIZA com produtos renderizados dinamicamente do banco
+renderizarProdutos();
+</script>
+</body>
+</html>
